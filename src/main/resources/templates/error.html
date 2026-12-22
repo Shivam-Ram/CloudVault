@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudVault - Error</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #09090b; color: #e4e4e7; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full p-6">
+        <div class="bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-2xl shadow-2xl p-8 text-center">
+            <div class="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-red-400 text-2xl">&#10006;</span>
+            </div>
+            <h1 class="text-2xl font-bold text-white mb-2">Something went wrong</h1>
+            <p class="text-slate-400 text-sm mb-6" th:text="${message}">An unexpected error occurred.</p>
+
+            <div class="bg-slate-800 rounded-lg p-4 mb-6 text-left text-xs font-mono text-slate-300 space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Status:</span>
+                    <span th:text="${status}">500</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Error:</span>
+                    <span th:text="${error}">Error</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Message:</span>
+                    <span th:text="${message}">An unexpected error occurred.</span>
+                </div>
+                <div th:if="${path}" class="flex justify-between">
+                    <span class="text-slate-500">Path:</span>
+                    <span th:text="${path}">/</span>
+                </div>
+            </div>
+
+            <a th:href="@{/}" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-lg transition shadow-lg shadow-indigo-500/20 block">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+</body>
+</html>
